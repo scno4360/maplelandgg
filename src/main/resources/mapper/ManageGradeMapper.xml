@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cherry.mapleland.gg.mapper.ManageGradeMapper">
+
+    <resultMap id="UserInfoMap" type="cherry.mapleland.gg.entity.MapleUserInfo">
+
+        <id property="userId" column="a_userId" />
+        <result property="email" column="a_email" />
+        <result property="nickname" column="a_nickname" />
+        <result property="password" column="a_password" />
+        <result property="sellCnt" column="a_sellCnt" />
+        <result property="buyCnt" column="a_buyCnt" />
+        <result property="createDt" column="a_createDt" />
+        <result property="modifyDt" column="a_modifyDt" />
+
+        <association property="userGradeCd" javaType="cherry.mapleland.gg.entity.MapleUserAuthority">
+            <id property="userGradeCd" column="b_userGradeCd" />
+            <result property="sellYn" column="b_sellYn" />
+            <result property="buyYn" column="b_buyYn" />
+            <result property="commentYn" column="b_commentYn" />
+            <result property="modifyDt" column="b_modifyDt" />
+        </association>
+    </resultMap>
+
+    <select id="manageUserList" resultMap="UserInfoMap" parameterType="map">
+       SELECT A.USER_ID        AS a_userId
+            , A.EMAIL          AS a_email
+            , A.NICKNAME       AS a_nickname
+            , A.PASSWORD       AS a_password
+            , B.USER_GRADE_CD  AS b_userGradeCd
+            , B.SELL_YN        AS b_sellYn
+            , B.BUY_YN         AS b_buyYn
+            , B.COMMENT_YN     AS b_commentYn
+            , B.MODIFY_DT      AS b_modifyDt
+            , A.SELL_CNT       AS a_sellCnt
+            , A.BUY_CNT        AS a_buyCnt
+            , A.CREATE_DT      AS a_createDt
+            , A.MODIFY_DT      AS a_modifyDt
+         FROM MAPLE_USERINFO                       A
+        INNER JOIN MAPLE_USER_AUTHORITY            B
+           ON A.USER_GRADE_CD = B.USER_GRADE_CD
+        WHERE A.USER_GRADE_CD != '01'
+        ORDER BY A.USER_GRADE_CD, A.USER_ID
+    </select>
+
+</mapper>

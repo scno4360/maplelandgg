@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cherry.mapleland.gg.mapper.ItemTradeMapper">
+
+    <resultMap id="ItemStatMap" type="cherry.mapleland.gg.vo.ItemStatVo">
+        <id property="tradeNo" column="a_tradeNo" />
+        <result property="tradeCd" column="a_tradeCd" />
+        <result property="price" column="a_price" />
+        <result property="attackPow" column="a_attackPow" />
+        <result property="spellPow" column="a_spellPow" />
+        <result property="str" column="a_str" />
+        <result property="dex" column="a_dex" />
+        <result property="intelligence" column="a_intelligence" />
+        <result property="luk" column="a_luk" />
+        <result property="accuracy" column="a_accuracy" />
+        <result property="evasionRate" column="a_evasionRate" />
+        <result property="hp" column="a_hp" />
+        <result property="mp" column="a_mp" />
+        <result property="movementSpeed" column="a_movementSpeed" />
+        <result property="jump" column="a_jump" />
+        <result property="upgradeSuccess" column="a_upgradeSuccess" />
+        <result property="upgradeCnt" column="a_upgradeCnt" />
+        <result property="bargainYn" column="a_bargainYn" />
+        <result property="itemComment" column="a_itemComment" />
+        <result property="createDt" column="a_createDt" />
+        <result property="modifyDt" column="a_modifyDt" />
+        <result property="physicalDefense" column="a_physicalDefense" />
+        <result property="magicDefense" column="a_magicDefense" />
+        <result property="tradeYn" column="a_tradeYn" />
+        <result property="upgradeEquipName" column="a_upgradeEquipName" />
+        <result property="attackPowOpt" column="a_attackPowOpt" />
+        <result property="spellPowOpt" column="a_spellPowOpt" />
+        <result property="strOpt" column="a_strOpt" />
+        <result property="dexOpt" column="a_dexOpt" />
+        <result property="intOpt" column="a_intOpt" />
+        <result property="lukOpt" column="a_lukOpt" />
+        <result property="physicalDefOpt" column="a_physicalDefOpt" />
+        <result property="magicDefOpt" column="a_magicDefOpt" />
+        <result property="accuracyOpt" column="a_accuracyOpt" />
+        <result property="evasionRateOpt" column="a_evasionRateOpt" />
+        <result property="movementSpeedOpt" column="a_movementSpeedOpt" />
+        <result property="jumpOpt" column="a_jumpOpt" />
+        <result property="timesAgo" column="a_timesAgo" />
+        <result property="userGradeCd" column="a_userGradeCd" />
+        <result property="userGradeName" column="a_userGradeName" />
+        <result property="userSellCnt" column="a_userSellCnt" />
+        <result property="userBuyCnt" column="a_userBuyCnt" />
+
+        <association property="userId" javaType="cherry.mapleland.gg.entity.MapleUserInfo">
+            <id property="userId" column="b_userId"/>
+            <result property="nickname" column="b_nickname"/>
+        </association>
+
+        <association property="equipNo" javaType="cherry.mapleland.gg.entity.MapleEquipment">
+            <id property="equipNo" column="c_equipNo"/>
+            <result property="imagePath" column="c_imagePath"/>
+            <result property="reqLev" column="c_reqLev"/>
+            <result property="reqStr" column="c_reqStr"/>
+            <result property="reqDex" column="c_reqDex"/>
+            <result property="reqInt" column="c_reqInt"/>
+            <result property="reqLuk" column="c_reqLuk"/>
+            <result property="equipTypeCd" column="c_equipTypeCd"/>
+            <result property="attackSpeedCd" column="c_attackSpeedCd"/>
+            <result property="sellPrice" column="c_sellPrice"/>
+        </association>
+    </resultMap>
+
+    <select id="tradeItemList" resultMap="ItemStatMap" parameterType="map">
+   SELECT A.TRADE_NO                                                           AS a_tradeNo
+        , B.USER_ID                                                            AS b_userId
+        , B.NICKNAME                                                           AS b_nickname
+        , B.USER_GRADE_CD                                                      AS d_userGradeCd
+        , A.TRADE_CD                                                           AS a_tradeCd
+        , C.EQUIP_NO                                                           AS c_equipNo
+        , C.IMAGE_PATH                                                         AS c_imagePath
+        , C.REQ_LEV                                                            AS c_reqLev
+        , C.REQ_STR                                                            AS c_reqStr
+        , C.REQ_DEX                                                            AS c_reqDex
+        , C.REQ_INT                                                            AS c_reqInt
+        , C.REQ_LUK                                                            AS c_reqLuk
+        , C.EQUIP_TYPE_CD                                                      AS c_equipTypeCd
+        , C.ATTACK_SPEED_CD                                                    AS c_attackSpeedCd
+        , C.SELL_PRICE                                                         AS c_sellPrice
+        , A.PRICE                                                              AS a_price
+        , A.ATTACK_POW                                                         AS a_attackPow
+        , A.SPELL_POW                                                          AS a_spellPow
+        , A.STR                                                                AS a_str
+        , A.DEX                                                                AS a_dex
+        , A.INT                                                                AS a_intelligence
+        , A.LUK                                                                AS a_luk
+        , A.ACCURACY                                                           AS a_accuracy
+        , A.EVASION_RATE                                                       AS a_evasionRate
+        , A.HP                                                                 AS a_hp
+        , A.MP                                                                 AS a_mp
+        , A.MOVEMENT_SPEED                                                     AS a_movementSpeed
+        , A.JUMP                                                               AS a_jump
+        , A.UPGRADE_SUCCESS                                                    AS a_upgradeSuccess
+        , A.UPGRADE_CNT                                                        AS a_upgradeCnt
+        , A.BARGAIN_YN                                                         AS a_bargainYn
+        , A.ITEM_COMMENT                                                       AS a_itemComment
+        , A.CREATE_DT                                                          AS a_createDt
+        , A.MODIFY_DT                                                          AS a_modifyDt
+        , A.PHYSICAL_DEFENSE                                                   AS a_physicalDefense
+        , A.MAGIC_DEFENSE                                                      AS a_magicDefense
+        , A.TRADE_YN                                                           AS a_tradeYn
+        , C.EQUIP_NAME || (CASE WHEN A.UPGRADE_SUCCESS  <![CDATA[ > ]]> 0
+                                THEN ' (+' || A.UPGRADE_SUCCESS || ')'
+                                ELSE ' ' END)                                  AS a_upgradeEquipName
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.ATTACK_POW - C.ATTACK_POW  <![CDATA[ > ]]> 0
+                            THEN '공' ||  (A.ATTACK_POW - C.ATTACK_POW) || '상'
+                            WHEN A.ATTACK_POW - C.ATTACK_POW  <![CDATA[ < ]]> 0
+                            THEN '공' ||  (C.ATTACK_POW - A.ATTACK_POW) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.ATTACK_POW - C.ATTACK_POW <![CDATA[ > ]]> 0
+                            THEN '공+' || (A.ATTACK_POW - C.ATTACK_POW)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_attackPowOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.SPELL_POW - C.SPELL_POW <![CDATA[ > ]]> 0
+                            THEN '마' ||  (A.SPELL_POW - C.SPELL_POW) || '상'
+                            WHEN A.SPELL_POW - C.SPELL_POW <![CDATA[ < ]]> 0
+                            THEN '마' ||  (C.SPELL_POW - A.SPELL_POW) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE WHEN A.SPELL_POW - C.SPELL_POW <![CDATA[ > ]]> 0
+                            THEN '마+' || (A.SPELL_POW - C.SPELL_POW)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_spellPowOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.STR - C.STR <![CDATA[ > ]]> 0
+                            THEN '힘' ||  (A.STR - C.STR) || '상'
+                            WHEN A.STR - C.STR <![CDATA[ < ]]> 0
+                            THEN '힘' ||  (C.STR - A.STR) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.STR - C.STR <![CDATA[ > ]]> 0
+                            THEN '힘+' || (A.STR - C.STR)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_strOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.DEX - C.DEX <![CDATA[ > ]]> 0
+                            THEN '덱' ||  (A.DEX - C.DEX) || '상'
+                            WHEN A.DEX - C.DEX <![CDATA[ < ]]> 0
+                            THEN '덱' ||  (C.DEX - A.DEX) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.DEX - C.DEX <![CDATA[ > ]]> 0
+                            THEN '덱+' || (A.DEX - C.DEX)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_dexOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.INT - C.INT  <![CDATA[ > ]]> 0
+                            THEN '인' ||  (A.INT - C.INT) || '상'
+                            WHEN A.INT - C.INT <![CDATA[ < ]]> 0
+                            THEN '인' ||  (C.INT - A.INT) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS  <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.INT - C.INT  <![CDATA[ > ]]> 0
+                            THEN '인+' || (A.INT - C.INT)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_intOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.LUK - C.LUK <![CDATA[ > ]]> 0
+                            THEN '럭' ||  (A.LUK - C.LUK) || '상'
+                            WHEN A.LUK - C.LUK <![CDATA[ < ]]> 0
+                            THEN '럭' ||  (C.LUK - A.LUK) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.LUK - C.LUK <![CDATA[ > ]]> 0
+                            THEN '럭+' || (A.LUK - C.LUK)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_lukOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.PHYSICAL_DEFENSE - C.PHYSICAL_DEFENSE <![CDATA[ > ]]>  0
+                            THEN '물방' ||  (A.PHYSICAL_DEFENSE - C.PHYSICAL_DEFENSE) || '상'
+                            WHEN A.PHYSICAL_DEFENSE - C.PHYSICAL_DEFENSE <![CDATA[ < ]]> 0
+                            THEN '물방' ||  (C.PHYSICAL_DEFENSE - A.PHYSICAL_DEFENSE) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]>  0
+                THEN (CASE  WHEN A.PHYSICAL_DEFENSE - C.PHYSICAL_DEFENSE <![CDATA[ > ]]>  0
+                            THEN '물방+' || (A.PHYSICAL_DEFENSE - C.PHYSICAL_DEFENSE)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_physicalDefOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.MAGIC_DEFENSE - C.MAGIC_DEFENSE <![CDATA[ > ]]> 0
+                            THEN '마방' ||  (A.MAGIC_DEFENSE - C.MAGIC_DEFENSE) || '상'
+                            WHEN A.MAGIC_DEFENSE - C.MAGIC_DEFENSE <![CDATA[ < ]]> 0
+                            THEN '마방' ||  (C.MAGIC_DEFENSE - A.MAGIC_DEFENSE) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.MAGIC_DEFENSE - C.MAGIC_DEFENSE <![CDATA[ > ]]> 0
+                            THEN '마방+' || (A.MAGIC_DEFENSE - C.MAGIC_DEFENSE)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_magicDefOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.ACCURACY - C.ACCURACY <![CDATA[ > ]]> 0
+                            THEN '명' ||  (A.ACCURACY - C.ACCURACY) || '상'
+                            WHEN A.ACCURACY - C.ACCURACY <![CDATA[ < ]]> 0
+                            THEN '명' ||  (C.ACCURACY - A.ACCURACY) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.ACCURACY - C.ACCURACY <![CDATA[ > ]]> 0
+                            THEN '명+' || (A.ACCURACY - C.ACCURACY)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_accuracyOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.EVASION_RATE - C.EVASION_RATE <![CDATA[ > ]]> 0
+                            THEN '회피' ||  (A.EVASION_RATE - C.EVASION_RATE) || '상'
+                            WHEN A.EVASION_RATE - C.EVASION_RATE <![CDATA[ < ]]> 0
+                            THEN '회피' ||  (C.EVASION_RATE - A.EVASION_RATE) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.EVASION_RATE - C.EVASION_RATE <![CDATA[ > ]]> 0
+                            THEN '회피+' || (A.EVASION_RATE - C.EVASION_RATE)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_evasionRateOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.MOVEMENT_SPEED - C.MOVEMENT_SPEED <![CDATA[ > ]]> 0
+                            THEN '이속' ||  (A.MOVEMENT_SPEED - C.MOVEMENT_SPEED) || '상'
+                            WHEN A.MOVEMENT_SPEED - C.MOVEMENT_SPEED <![CDATA[ < ]]> 0
+                            THEN '이속' ||  (C.MOVEMENT_SPEED - A.MOVEMENT_SPEED) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.MOVEMENT_SPEED - C.MOVEMENT_SPEED <![CDATA[ > ]]> 0
+                            THEN '이속+' || (A.MOVEMENT_SPEED - C.MOVEMENT_SPEED)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_movementSpeedOpt
+        , (CASE WHEN A.UPGRADE_SUCCESS = 0
+                THEN (CASE  WHEN A.JUMP - C.JUMP <![CDATA[ > ]]> 0
+                            THEN '점프' ||  (A.JUMP - C.JUMP) || '상'
+                            WHEN A.JUMP - C.JUMP <![CDATA[ < ]]> 0
+                            THEN '점프' ||  (C.JUMP - A.JUMP) || '하'
+                            ELSE ' ' END)
+                WHEN A.UPGRADE_SUCCESS <![CDATA[ > ]]> 0
+                THEN (CASE  WHEN A.JUMP - C.JUMP <![CDATA[ > ]]> 0
+                            THEN '점프+' || (A.JUMP - C.JUMP)
+                            ELSE ' ' END)
+                ELSE ' ' END)                                                  AS a_jumpOpt
+        , (CASE WHEN ROUND(SYSDATE - A.CREATE_DT) <![CDATA[ > ]]> 0
+                THEN ROUND(SYSDATE - A.CREATE_DT) || '일 전'
+                WHEN ROUND((SYSDATE - A.CREATE_DT) * 24) <![CDATA[ > ]]> 0
+                THEN ROUND((SYSDATE - A.CREATE_DT) * 24) || '시간 전'
+                WHEN ROUND((SYSDATE - A.CREATE_DT) * 24 * 60) <![CDATA[ > ]]> 0
+                THEN ROUND((SYSDATE - A.CREATE_DT) * 24 * 60) || '분 전'
+                ELSE '방금 전' END)                                             AS a_timesAgo
+        , B.USER_GRADE_CD                                                      AS a_userGradeCd
+        , D.SUB_BASE_NAME                                                      AS a_userGradeName
+        , ( SELECT COUNT(TRADE_NO)
+              FROM MAPLE_TRADE
+             WHERE USER_ID = A.USER_ID
+               AND TRADE_CD = '01'
+               AND TRADE_YN = 1 )                                              AS a_userSellCnt
+        , ( SELECT COUNT(TRADE_NO)
+              FROM MAPLE_TRADE
+             WHERE USER_ID = A.USER_ID
+               AND TRADE_CD = '02'
+               AND TRADE_YN = 1 )                                              AS a_userBuyCnt
+     FROM MAPLE_TRADE A
+    INNER JOIN MAPLE_USERINFO B
+       ON A.USER_ID = B.USER_ID
+    INNER JOIN MAPLE_EQUIPMENT C
+       ON A.EQUIP_NO = C.EQUIP_NO
+    INNER JOIN (
+                    SELECT SUB_BASE_CD
+                         , SUB_BASE_NAME
+                      FROM MAPLE_SUB_BASECODE
+                     WHERE BASE_CD = 'MAP04'
+                ) D
+       ON B.USER_GRADE_CD = D.SUB_BASE_CD
+    WHERE A.TRADE_CD = #{sellBuyCd}
+        <if test="equipNumbers != null">
+            AND A.EQUIP_NO IN
+            <foreach item="equipNo" collection="equipNumbers" open="(" separator=", " close=")">
+                #{equipNo}
+            </foreach>
+        </if>
+        <if test="priceRange[0] != -1">
+            AND A.PRICE <![CDATA[ >= ]]> #{priceRange[0]}
+        </if>
+        <if test="priceRange[1] != -1">
+            AND A.PRICE <![CDATA[ <= ]]> #{priceRange[1]}
+        </if>
+        <if test="atkRange[0] != -1">
+            AND A.ATTACK_POW <![CDATA[ >= ]]> #{atkRange[0]}
+        </if>
+        <if test="atkRange[1] != -1">
+            AND A.ATTACK_POW <![CDATA[ <= ]]> #{atkRange[1]}
+        </if>
+        <if test="spellRange[0] != -1">
+            AND A.SPELL_POW <![CDATA[ >= ]]> #{spellRange[0]}
+        </if>
+        <if test="spellRange[1] != -1">
+            AND A.SPELL_POW <![CDATA[ <= ]]> #{spellRange[1]}
+        </if>
+        <if test="strRange[0] != -1">
+            AND A.STR <![CDATA[ >= ]]> #{strRange[0]}
+        </if>
+        <if test="strRange[1] != -1">
+            AND A.STR <![CDATA[ <= ]]> #{strRange[1]}
+        </if>
+        <if test="dexRange[0] != -1">
+            AND A.DEX <![CDATA[ >= ]]> #{dexRange[0]}
+        </if>
+        <if test="dexRange[1] != -1">
+            AND A.DEX <![CDATA[ <= ]]> #{dexRange[1]}
+        </if>
+        <if test="intRange[0] != -1">
+            AND A.INT <![CDATA[ >= ]]> #{intRange[0]}
+        </if>
+        <if test="intRange[1] != -1">
+            AND A.INT <![CDATA[ <= ]]> #{intRange[1]}
+        </if>
+        <if test="lukRange[0] != -1">
+            AND A.LUK <![CDATA[ >= ]]> #{lukRange[0]}
+        </if>
+        <if test="lukRange[1] != -1">
+            AND A.LUK <![CDATA[ <= ]]> #{lukRange[1]}
+        </if>
+        <if test="accuracyRange[0] != -1">
+            AND A.ACCURACY <![CDATA[ >= ]]> #{accuracyRange[0]}
+        </if>
+        <if test="accuracyRange[1] != -1">
+            AND A.ACCURACY <![CDATA[ <= ]]> #{accuracyRange[1]}
+        </if>
+        <if test="evasionRange[0] != -1">
+            AND A.EVASION_RATE <![CDATA[ >= ]]> #{evasionRange[0]}
+        </if>
+        <if test="evasionRange[1] != -1">
+            AND A.EVASION_RATE <![CDATA[ <= ]]> #{evasionRange[1]}
+        </if>
+        <if test="speedRange[0] != -1">
+            AND A.MOVEMENT_SPEED <![CDATA[ >= ]]> #{speedRange[0]}
+        </if>
+        <if test="speedRange[1] != -1">
+            AND A.MOVEMENT_SPEED <![CDATA[ <= ]]> #{speedRange[1]}
+        </if>
+        <if test="jumpRange[0] != -1">
+            AND A.JUMP <![CDATA[ >= ]]> #{jumpRange[0]}
+        </if>
+        <if test="jumpRange[1] != -1">
+            AND A.JUMP <![CDATA[ <= ]]> #{jumpRange[1]}
+        </if>
+        <if test="phyDefRange[0] != -1">
+            AND A.PHYSICAL_DEFENSE <![CDATA[ >= ]]> #{phyDefRange[0]}
+        </if>
+        <if test="phyDefRange[1] != -1">
+            AND A.PHYSICAL_DEFENSE <![CDATA[ <= ]]> #{phyDefRange[1]}
+        </if>
+        <if test="magicDefRange[0] != -1">
+            AND A.MAGIC_DEFENSE <![CDATA[ >= ]]> #{magicDefRange[0]}
+        </if>
+        <if test="magicDefRange[1] != -1">
+            AND A.MAGIC_DEFENSE <![CDATA[ <= ]]> #{magicDefRange[1]}
+        </if>
+        <if test="upgradeRange[0] != -1">
+            AND A.UPGRADE_SUCCESS <![CDATA[ >= ]]> #{upgradeRange[0]}
+        </if>
+        <if test="upgradeRange[1] != -1">
+            AND A.UPGRADE_SUCCESS <![CDATA[ <= ]]> #{upgradeRange[1]}
+        </if>
+        <if test="upgradeCntRange[0] != -1">
+            AND A.UPGRADE_CNT <![CDATA[ >= ]]> #{upgradeCntRange[0]}
+        </if>
+        <if test="upgradeCntRange[1] != -1">
+            AND A.UPGRADE_CNT <![CDATA[ <= ]]> #{upgradeCntRange[1]}
+        </if>
+        <if test="equipTradeYn == 1">
+            AND A.TRADE_YN = 1
+        </if>
+        <if test="searchEquipType != null">
+            AND C.EQUIP_TYPE_CD = #{searchEquipType}
+        </if>
+    ORDER BY
+        <choose>
+            <when test="orderType == 'price'">
+                A.PRICE
+            </when>
+            <when test="orderType == 'priceRepeat'">
+                A.PRICE DESC
+            </when>
+            <when test="orderType == 'upgrade'">
+                A.UPGRADE_SUCCESS
+            </when>
+            <when test="orderType == 'upgradeRepeat'">
+                A.UPGRADE_SUCCESS DESC
+            </when>
+            <when test="orderType == 'time'">
+                A.CREATE_DT DESC
+            </when>
+            <when test="orderType == 'timeRepeat'">
+                A.CREATE_DT
+            </when>
+            <otherwise>
+                A.CREATE_DT
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

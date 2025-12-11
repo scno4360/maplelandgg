@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cherry.mapleland.gg.mapper.ItemCommentMapper">
+
+    <resultMap id="ItemCommentMap" type="cherry.mapleland.gg.vo.CommentSelectVo">
+        <id property="commentNo" column="a_commentNo" />
+        <result property="userId" column="a_userId" />
+        <result property="text" column="a_text" />
+        <result property="createDt" column="a_createDt" />
+        <result property="modifyDt" column="a_modifyDt" />
+        <result property="nickname" column="a_nickname" />
+        <result property="userGradeCd" column="a_userGradeCd" />
+        <result property="createDay" column="a_createDay" />
+        <result property="createTime" column="a_createTime" />
+
+        <association property="tradeNo" javaType="cherry.mapleland.gg.entity.MapleTrade">
+            <id property="tradeNo" column="b_tradeNo"/>
+
+            <association property="userId" javaType="cherry.mapleland.gg.entity.MapleUserInfo">
+                <id property="userId" column="c_userId" />
+            </association>
+        </association>
+    </resultMap>
+
+    <select id="ItemCommentList" resultMap="ItemCommentMap" parameterType="map">
+        SELECT A.COMMENT_NO                       AS a_commentNo
+             , B.TRADE_NO                         AS b_tradeNo
+             , C.USER_ID                          AS c_userId
+             , A.USER_ID                          AS a_userId
+             , A.TEXT                             AS a_text
+             , A.CREATE_DT                        AS a_createDt
+             , A.MODIFY_DT                        AS a_modifyDt
+             , C.NICKNAME                         AS a_nickname
+             , C.USER_GRADE_CD                    AS a_userGradeCd
+             , TO_CHAR(A.CREATE_DT, 'YYYY-MM-DD') AS a_createDay
+             , TO_CHAR(A.CREATE_DT, 'HH24:MI:SS') AS a_createTime
+          FROM MAPLE_COMMENT                    A
+         INNER JOIN MAPLE_TRADE                 B
+            ON A.TRADE_NO = B.TRADE_NO
+         INNER JOIN MAPLE_USERINFO              C
+            ON A.USER_ID = C.USER_ID
+         WHERE A.TRADE_NO = #{tradeNo}
+         ORDER BY A.CREATE_DT
+    </select>
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cherry.mapleland.gg.mapper.ItemInputMapper">
+
+    <select id="itemInputList" resultType="cherry.mapleland.gg.entity.MapleEquipment">
+        SELECT EQUIP_NO                  AS equipNo
+             , EQUIP_TYPE_CD             AS equipTypeCd
+             , REQ_LEV                   AS reqLev
+             , REQ_STR                   AS reqStr
+             , REQ_DEX                   AS reqDex
+             , REQ_INT                   AS reqInt
+             , REQ_LUK                   AS reqLuk
+             , ATTACK_POW                AS attackPow
+             , SPELL_POW                 AS spellPow
+             , ATTACK_SPEED_CD           AS attackSpeedCd
+             , STR                       AS str
+             , DEX                       AS dex
+             , INT                       AS intelligence
+             , LUK                       AS luk
+             , ACCURACY                  AS accuracy
+             , EVASION_RATE              AS evasionRate
+             , HP                        AS hp
+             , MP                        AS mp
+             , MOVEMENT_SPEED            AS movementSpeed
+             , JUMP                      AS jump
+             , SELL_PRICE                AS sellPrice
+             , UPGRADE_CNT               AS upgradeCnt
+             , IMAGE_PATH                AS imagePath
+             , EQUIP_NAME                AS equipName
+             , PHYSICAL_DEFENSE          AS physicalDefense
+             , MAGIC_DEFENSE             AS magicDefense
+          FROM MAPLE_EQUIPMENT
+         WHERE EQUIP_NAME LIKE '%' || #{equipContext} || '%'
+    <if test="equipTypeCd != null and equipTypeCd != ''">
+           AND EQUIP_TYPE_CD = ${equipTypeCd}
+    </if>
+         ORDER BY EQUIP_NAME
+    </select>
+</mapper>

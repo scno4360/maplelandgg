@@ -1,0 +1,77 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.5'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'cherry.mapleland'
+version = '0.0.1-SNAPSHOT'
+description = 'Demo project for Spring Boot'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-reactor-netty'  // for reactive
+	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.5'
+	compileOnly 'org.projectlombok:lombok'
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	runtimeOnly 'com.oracle.database.jdbc:ojdbc11'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter-test:3.0.5'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+}
+
+def frontendDir = "$projectDir/../front-end"
+
+tasks.register('buildReact', Exec) {
+	workingDir frontendDir
+
+	// OS별 npm 실행 명령
+	if (System.getProperty('os.name').toLowerCase().contains('windows')) {
+		commandLine 'cmd', '/c', 'npm', 'run', 'build'
+	} else {
+		commandLine 'npm', 'run', 'build'
+	}
+
+	doLast {
+		println "✅ React build 완료: $frontendDir/build"
+	}
+}
+
+/* Spring Boot 리소스에 React 빌드 결과 자동 포함 */
+tasks.named('processResources') {
+	dependsOn 'buildReact'
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	from("$frontendDir/build/") {
+		into 'static'
+	}
+}
+
+/* 개발 중 bootRun 시에도 최신 React 빌드 반영 */
+tasks.named('bootRun') {
+	dependsOn 'buildReact'
+}
+
+test {
+	useJUnitPlatform()
+}

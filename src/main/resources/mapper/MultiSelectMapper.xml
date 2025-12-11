@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cherry.mapleland.gg.mapper.MultiSelectMapper">
+
+    <select id="multiSelectList" resultType="cherry.mapleland.gg.entity.MapleEquipment">
+        SELECT EQUIP_NO             AS equipNo
+             , EQUIP_TYPE_CD        AS equipTypeCd
+             , REQ_LEV              AS reqLev
+             , REQ_STR              AS reqStr
+             , REQ_DEX              AS reqDex
+             , REQ_INT              AS reqInt
+             , REQ_LUK              AS reqLuk
+             , ATTACK_POW           AS attackPow
+             , SPELL_POW            AS spellPow
+             , ATTACK_SPEED_CD      AS attackSpeedCd
+             , STR
+             , DEX
+             , INT                  AS intelligence
+             , LUK
+             , ACCURACY
+             , EVASION_RATE         AS evasionRate
+             , HP
+             , MP
+             , MOVEMENT_SPEED       AS movementSpeed
+             , JUMP
+             , SELL_PRICE           AS sellPrice
+             , UPGRADE_CNT          AS upgradeCnt
+             , IMAGE_PATH           AS imagePath
+             , EQUIP_NAME           AS equipName
+             , PHYSICAL_DEFENSE     AS physicalDefense
+             , MAGIC_DEFENSE        AS magicDefense
+          FROM MAPLE_EQUIPMENT
+        <where>
+            <if test="condition != null">
+                EQUIP_TYPE_CD IN
+                <foreach item="id" collection="condition" open="(" separator=", " close=")">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+         ORDER BY REQ_LEV, EQUIP_NAME
+    </select>
+
+</mapper>
