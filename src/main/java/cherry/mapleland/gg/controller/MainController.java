@@ -42,6 +42,7 @@ public class MainController {
     @GetMapping("/mainItems")
     public List<MapleEquipment> mainItems() { return equipService.MainItems(); }
 
+    // 아이템 검색 컨트롤러
     @GetMapping("/selectItem")
     public List<MapleEquipment> multiSelect(@RequestParam(value="select", defaultValue="") String value) {
 
